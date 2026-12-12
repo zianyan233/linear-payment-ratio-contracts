@@ -1,0 +1,53 @@
+{
+  "status": "SOLVED",
+  "headline": "The exact price of non-discrimination near a linear payment ratio",
+  "source": "https://www.ijcai.org/proceedings/2026/0376.pdf#page=7",
+  "scope": "The near-n price question of Ding, Li and Sun (IJCAI 2026, §§1.1 and 6): positive effort costs, monotone submodular one-project success, effort on ties, β-fairness among active workers.",
+  "theorems": [
+    "Exact finite formula C_N(β) of equations (1)–(2) when N=n−1≥1 and β²≥(N−1)⌈N/2⌉; the additive lower bound C_N(β) holds for every β≥1.",
+    "For β²>N−1 the price lies between C_N(β) and C_N(β−(N−1)/β).",
+    "If β/n→ρ>0 finite, the price tends to (1+2z−z²+ρ)(1−ρ/z²) for the unique z>1 satisfying z⁴−z³−ρz−ρ−ρ²=0, including the exact endpoint β=n.",
+    "The price tends to 2 for β=o(n) with β²≥n−2 eventually, and 1 for β/n→∞."
+  ],
+  "lean_files": [
+    "lean/DShape.lean",
+    "lean/DChord.lean",
+    "lean/DMenu.lean",
+    "lean/DMarket.lean",
+    "lean/DSample.lean",
+    "lean/DOffers.lean",
+    "lean/DLevy.lean",
+    "lean/DUpper.lean",
+    "lean/DStar.lean",
+    "lean/DFinite.lean",
+    "lean/DOpt.lean",
+    "lean/DPrice.lean",
+    "lean/DProfile.lean",
+    "lean/DGrid.lean",
+    "lean/DCurve.lean",
+    "lean/DLimit.lean",
+    "lean/DSides.lean",
+    "lean/DExtent.lean"
+  ],
+  "verify_cmd": "cd lean && lake exe cache get && lake build Contracts && lake env python3 -B ../verification/replay.py",
+  "lean": {
+    "version": "4.33.1",
+    "modules": 18,
+    "axiom_reports": 86,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "warnings": 0,
+    "sorry": 0,
+    "admit": 0,
+    "exit_code": 0
+  },
+  "tests": [
+    "verification/markets.py",
+    "verification/frontier.py"
+  ],
+  "independent_check": "Separate review of paper, official source, 17-module core and both exact arithmetic scripts passed. The additional DExtent module supplies a direct sSup lower bound for all β via the singleton fallback.",
+  "paper": "paper/main.pdf"
+}

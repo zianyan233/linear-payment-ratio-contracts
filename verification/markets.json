@@ -1,0 +1,15 @@
+{
+  "canonical_offers": 62262,
+  "infeasible": 22127,
+  "physical_profiles": 288832,
+  "positive_idle": 907,
+  "projects": 3604,
+  "reward_tables_2": 35,
+  "reward_tables_3": 46,
+  "sharp_cap": 13040,
+  "shifted_cap": 10452,
+  "strict_losses": 821,
+  "teams": 35712,
+  "two_cap": 13100,
+  "zero_baselines": 1416
+}

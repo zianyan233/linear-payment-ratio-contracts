@@ -1,0 +1,19 @@
+{
+  "title": "The exact price of non-discrimination near a linear payment ratio",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "status": "preprint",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "The price of β-nondiscrimination in monotone submodular single-project contracts has an exact finite formula when β²≥(n−2)⌈(n−1)/2⌉. Every proportional regime β/n→ρ>0 has an explicit quartic limit. Answers the near-n question in IJCAI 2026 article 376, Section 6.",
+  "verification": "18 Lean 4.33.1 modules and 86 standard-only reports verify the finite price, lower-bound examples, and proportional limit. Two exact Python scripts and independent clean replay passed.",
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+}

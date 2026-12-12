@@ -1,0 +1,422 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=22mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,unicode-math,lmodern,xcolor}
+\definecolor{ink}{RGB}{27,69,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The exact price of non-discrimination near a linear payment ratio},pdfauthor={Yuanhongde Wang}}
+\newenvironment{proof}{\par\smallskip\noindent\emph{Proof.}\ }{\hfill\rule{5pt}{5pt}\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\bfseries The exact price of non-discrimination\\ near a linear payment ratio}
+\author{Yuanhongde Wang\\[-1pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026 \quad\textbar\quad Research preprint}
+\newcommand{\Po}{\mathrm{PoND}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\flatopt}{\mathrm{OPT}_{\beta}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a binary-effort team, a success bonus paid to a highly productive agent can force the
+principal to overpay other workers. How much is lost by limiting the ratio of any two
+workers' bonuses to~$\beta$? We determine the exact worst-case ratio of unconstrained
+to constrained profit for $n$ agents with monotone submodular success probabilities
+when $\beta^2\ge(n-2)\lceil(n-1)/2\rceil$. The answer is the largest of $n-1$ explicit
+expressions with square roots. Additive projects with one distinguished worker and $n-1$
+identical workers approach the supremum. We also determine the limit for every
+$\beta/n\to\rho\in(0,\infty)$. In particular, at $\beta=n$ the limit is
+$1.642827245\ldots$, specified exactly by a quartic. This resolves the near-$n$
+question of Ding, Li and Sun. The proof compares a stand-alone offer to inexpensive
+workers with a family of mixed offers, charging the extra cost of the first offer
+against the savings of the others.
+\end{abstract}
+
+\section{The question and the answer}
+
+Ding, Li and Sun~\cite{dls} study a team that performs a single project. A contract
+pays a success bonus to each agent, and the principal values success at one. Their
+non-discrimination condition requires that among agents who exert effort, the highest
+bonus be at most $\beta$ times the lowest. The \emph{price} $\Po_n(\beta)$ is the
+worst possible ratio of optimal unrestricted profit to optimal profit under this
+condition. The main open regime singled out in their Sections~1.1 and~6 is
+$\beta$ near $n$. Here even a single expensive worker can force a substantial total
+payment to a large group of individually inexpensive workers.
+
+For $n\ge 2$, write $N=n-1$. For a real argument $b>0$ and
+$j\in\{0,\ldots,N-1\}$ define
+\begin{align}
+ r_j&=j+\frac{N+1+\sqrt{(N+1)^2+4N(j+b)}}{2},&
+ u_j&=1/r_j,& x_j&=\frac{r_j-2j-1}{N},\label{eq:rad}\\
+ P_j&=\frac{1+x_j}{1+b u_j},&
+ C_N(b)&=\max_{0\le j<N} P_j.\label{eq:max}
+\end{align}
+The dependence of $r_j,u_j,x_j,P_j$ on $(N,b)$ is implicit.
+The index $j$ counts inexpensive workers, not payment classes.
+
+\begin{theorem}[Finite price]\label{th:main}
+For $\beta\ge1$,
+\[
+ \boxed{\quad \Po_n(\beta)=C_N(\beta)
+ \quad\text{if}\quad \beta^2\ge (N-1)\lceil N/2\rceil .\quad}
+\]
+For every $\beta\ge 1$, $C_N(\beta)$ is a lower bound, already for additive projects.
+If $\beta^2\ge N-1$ then $\Po_n(\beta)\le 2$. If $\beta^2>N-1$ then
+\[
+ C_N(\beta)\le \Po_n(\beta)\le C_N\bigl(\beta-(N-1)/\beta\bigr).
+\]
+Here $C_N$ is an algebraic function even when the shifted argument is below one.
+\end{theorem}
+
+The finite equality includes every $\beta\ge n-1$, and holds eventually on
+every sequence with $\beta/n\to 1$, on either side of one. At $n=2$ the sole
+index is $0$ and the formula gives $1+1/\sqrt{1+\beta}$, as in
+\cite[Theorem~9]{dls}. No assumption that the population is even is needed.
+
+\begin{theorem}[Proportional window]\label{th:limit}
+Suppose $n\to\infty$ and $\beta=\beta_n\ge1$ with $\beta/n\to\rho>0$ finite.
+There is a unique $z>1$ satisfying
+\[
+ z^4-z^3-\rho z-\rho-\rho^2=0 .
+\]
+Then
+\[
+ \lim_{n\to\infty}\Po_n(\beta_n)
+ =\Phi(\rho):=(1+2z-z^2+\rho)\left(1-\frac{\rho}{z^2}\right).
+\]
+At $\beta=n$ this uses $z^4-z^3-z-2=0$ and yields
+$1.642827245042576734985209\ldots$.
+If instead $\beta=o(n)$ and $\beta^2\ge n-2$ eventually, the limit is $2$;
+if $\beta/n\to\infty$ it is $1$.
+\end{theorem}
+
+Thus for $\beta=n^\delta$ the price tends to $2$ for fixed
+$1/2\le\delta<1$, to $\Phi(1)$ for $\delta=1$, and to $1$ for
+$\delta>1$. These pointwise statements do not interpolate the transition:
+for example $\delta=1+\log(\rho)/\log(n)$ gives the entire profile
+$\Phi(\rho)$, not just the value at $\rho=1$.
+
+\paragraph{Relation to earlier work.}
+Ding, Li and Sun give asymptotic bounds $1.591$ and $2$ at $\beta=n$.
+Their lower constructions already use a distinguished worker and an inexpensive
+group~\cite[Lemmas~7--8]{dls}, with details in \cite[Appendix~A]{dlsfull}.
+Our contribution is not this template. We optimize the two group parameters by
+making three contracts tie, then prove a matching universal bound for arbitrary
+submodular projects. The tradeoff for a growing multiplicative ratio is distinct
+from the fixed-factor guarantees for nearly equal payments in
+Feldman et al.~\cite{equal}. We consider neither individual projects nor a
+fairness test based on swapping agents' actions.
+
+\section{Incentives and tie-breaking}\label{sec:model}
+
+There are $n$ agents, with strictly positive effort costs $c_i$. The success
+probability $f:2^{[n]}\to[0,1]$ is monotone and submodular in the diminishing-returns
+sense. Nothing requires $f(\varnothing)=0$. The transfer $p_i\in[0,1]$ is paid on
+success whether or not $i$ worked. A set $S$ of workers is sustained in pure
+strategies, with ties favoring effort, when
+\begin{align*}
+ p_i\bigl(f(S)-f(S\mathbin{\backslash}\{i\})\bigr)&\ge c_i &&(i\in S),\\
+ p_i\bigl(f(S\cup\{i\})-f(S)\bigr)&< c_i &&(i\notin S).
+\end{align*}
+Profit equals $(1-\sum_{i=1}^n p_i)f(S)$. A $\beta$-fair contract satisfies
+$p_i\le \beta p_j$ for all ordered pairs $i,j\in S$. Denote optimal profits by
+$\OPT$ and $\flatopt$, respectively without and with this constraint.
+Following \cite[Definition~1]{dls}, the price is the supremum of
+$\OPT/\flatopt$ over projects of the specified size, omitting undefined $0/0$ ratios.
+
+\begin{lemma}[Trimming and retention]\label{lem:retain}
+For profit optimization one may check just the worker inequalities and set
+nonworkers' transfers to zero. This contract has the intended unique outcome
+under the stated tie-breaking. If any workers are then deleted and the remaining
+workers' transfers are weakly raised within $[0,1]$, the new team can likewise be
+implemented.
+\end{lemma}
+
+\begin{proof}
+Trimming nonworkers cannot decrease profit. Zero pay strictly induces shirking
+since costs are positive. Deleting other workers only raises the marginal product
+of any remaining worker by submodularity. Hence in any possible outcome of the
+trimmed contract every intended worker weakly prefers effort, so all of them work.
+The same argument proves retention. Although the displayed shirker inequality
+in \cite[Section~2]{dls} is weak, their stated tie rule calls for strict preference
+to shirk. Both conventions give the same optimization after trimming.
+\end{proof}
+
+For fixed $S$, positive costs preclude a worker with zero marginal product.
+Otherwise let $a_i=c_i/(f(S)-f(S\mathbin{\backslash}\{i\}))$ for $i\in S$. A threshold
+above one makes $S$ infeasible. For feasible nonempty $S$ the coordinatewise
+least transfers are $a_i$ without fairness, and
+$\max\{a_i,(\max_{j\in S}a_j)/\beta\}$ under fairness. Thus both optima exist
+by finite maximization, including the empty team. If unrestricted profit is
+positive, either the idle value is positive, or a positive-profit team contains
+an agent whose singleton has positive value by diminishing returns. The latter
+agent can be retained alone with positive profit. Hence the denominator is then
+positive too.
+
+\section{Lower bound: three tied offers}\label{sec:lower}
+
+Fix $b=\beta$ and any index $j$ in~\eqref{eq:rad}. Abbreviate $r=r_j$,
+$u=u_j$, $x=x_j$. We have
+\begin{equation}\label{eq:quad}
+ r>j+N+1,\qquad (r-j)(r-j-1)=N(r+b).
+\end{equation}
+In particular $x,u>0$. The relevant identity, valid for real $k$, is
+\begin{equation}\label{eq:contact}
+ (x+k/N)(1-ku)=1+bu-\frac{(k-j)(k-j-1)u}{N}.
+\end{equation}
+This follows by expansion using~\eqref{eq:quad}. The right-hand side is at
+most $1+bu$ for every integer $k$, with equality at $j$ and $j+1$.
+Using a continuous rather than integer best response would change the finite
+answer.
+
+Consider an additive probability function with one expert of mass $x/(1+x)$
+and $N$ workers of mass $1/(N(1+x))$ each. Set each cost to its mass times
+its threshold: $bu/(1+bu)$ for the expert and $\varepsilon\in(0,1]$ for
+each ordinary worker. Hiring everybody without fairness gives profit
+$1/(1+bu)-N\varepsilon$. A fair contract omitting the expert has profit at
+most $1/(1+x)$. With the expert and $k$ ordinary workers, each ordinary
+worker receives at least $u/(1+bu)$. The profit is at most
+\[
+ \frac{(x+k/N)(1-ku)}{(1+x)(1+bu)}\le \frac{1}{1+x}.
+\]
+The denominator is positive, for example by hiring only the expert. Sending
+$\varepsilon$ down to zero gives $\Po_n(\beta)\ge P_j$. In the limit the
+ordinary-only offer and the two adjacent mixed offers attain the same value.
+All projects used before passing to the limit have strictly positive costs.
+
+\section{Universal upper bound}\label{sec:upper}
+
+Fix a team $S$ with feasible worker payments $p_i$ and write
+\[
+ R=f(S),\quad D=1-\sum_{i\in S}p_i,\qquad V=\flatopt .
+\]
+We may assume $DR>0$ and that $S$ with these payments is not already fair.
+Let $M=\max_{i\in S}p_i$ and partition $S$ into
+$H=\{i:p_i\ge M/\beta\}$ and $B=S\mathbin{\backslash} H$. Both are nonempty and
+$|B|\le N$. Define
+\[
+ X=\sum_{i\in B}p_i,\quad m=\max_{i\in B}p_i,\quad L=R-f(H),\quad
+ \lambda=(N-1)m/\beta,\quad s=M-\lambda .
+\]
+Throughout the upper bound assume $\beta^2\ge N-1$. Then $s\ge0$ since
+$m\le M/\beta$. We will keep track of $\lambda$, the potential cost of
+raising low transfers in a stand-alone offer. Dropping this term at the
+start would lose the finite bound.
+
+\begin{lemma}[Two offers]\label{lem:offers}
+The following bounds hold:
+\begin{align}
+ V&\ge(D+s)L,\label{eq:cheap}\\
+ V&\ge (D+X-jM/\beta)\bigl(R-(1-j/N)L\bigr)
+ \quad(0\le j\le N,\ j\ \text{integer}).\label{eq:mixed}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Hire $B$ alone, raising each transfer to at least $m/\beta$. The most expensive
+worker in $B$ needs no raise, so the total is at most $X+\lambda$. Omitting
+$H$ saves at least $M$, and $f(B)\ge R-f(H)$ by submodularity and
+$f(\varnothing)\ge0$. This proves~\eqref{eq:cheap}.
+
+For the second offer keep $H$ and add up to $j$ workers from $B$, chosen by
+largest current marginal success gain. If $t$ workers have been added and
+the remaining gain is $g$, the sum of the remaining marginal gains is at
+least $g$ by diminishing returns. While $t<N$, the next gain is at least
+$g/(N-t)$ unless the pool is empty, in which case $g=0$. Thus after $j$
+steps the residual gain is at most $(1-j/N)L$. Pay the added workers
+$M/\beta$ and keep the original transfers on $H$. This is fair; both offers
+are feasible by Lemma~\ref{lem:retain}. The margin is at least $D+X-jM/\beta$.
+If this lower bound on the margin is negative, \eqref{eq:mixed} follows from
+$V\ge0$ instead.
+\end{proof}
+
+Taking $j=0$ and adding the two bounds gives $DR\le2V$. For a sharper
+comparison choose $b>0$, set $u=s/(bD)$, and consider indices $j$ satisfying
+one of the following conditions:
+\begin{equation}\label{eq:gate}
+ \text{(i)}\ b=\beta,\quad j(N-1)\le\beta^2;
+ \qquad\text{or}\qquad
+ \text{(ii)}\ b\le\beta-(N-1)/\beta .
+\end{equation}
+Under (i), $j\lambda/\beta\le m\le X$. Under (ii),
+$s\ge M(1-(N-1)/\beta^2)\ge bM/\beta$. In either case,
+\[
+ D+X-jM/\beta\ \ge\ D-js/b=D(1-ju).
+\]
+Combining~\eqref{eq:cheap} and~\eqref{eq:mixed} gives, for $1-ju>0$,
+\begin{equation}\label{eq:frame}
+ DR\le F_j(u)V,\qquad
+ F_j(u)=\frac{1}{1-ju}+\frac{1-j/N}{1+bu}.
+\end{equation}
+Indeed $DL\le V/(1+bu)$ and $DR-(1-j/N)DL\le V/(1-ju)$.
+The next lemma removes the instance-dependent parameter $u$.
+
+\begin{lemma}[Adjacent contacts]\label{lem:menu}
+Let $0\le J\le N$ be an integer and $K\ge C_N(b)$ with $2-J/N\le K$.
+For every $u\ge0$ there is a $j\in\{0,\ldots,J\}$ such that
+$1-ju>0$ and $F_j(u)\le K$.
+\end{lemma}
+
+\begin{proof}
+With the knots from~\eqref{eq:rad}, identity~\eqref{eq:contact} gives
+$F_i(u_i)=F_{i+1}(u_i)=P_i$ for $0\le i<N$.
+The denominators are positive by~\eqref{eq:quad}.
+The knots decrease strictly with $i$. When $J\ge1$, use index $J$ on
+$[0,u_{J-1}]$, then index $j$ on $[u_j,u_{j-1}]$ for $1\le j<J$.
+The bound holds at each endpoint, since $F_J(0)=2-J/N$, hence throughout
+each interval by convexity. Equivalently, multiplying $K-F_j(u)$ by
+$(1-ju)(1+bu)$ gives a quadratic with coefficient $-Kjb\le0$ on $u^2$;
+its nonnegativity at the two ends suffices. Use $F_0$ from $u_0$ onwards
+since it decreases. If $J=0$, $F_0(0)=2\le K$ already.
+\end{proof}
+
+
+\paragraph{Completion of Theorem~\ref{th:main}.}
+Take $K=C_N(b)$. We have $K\ge P_0=1+1/(1+b/r_0)>1$.
+In case (ii) take $J=N$; all indices qualify in~\eqref{eq:gate}.
+Thus Lemma~\ref{lem:menu} with $b=\beta-(N-1)/\beta>0$ yields the
+shifted upper bound. For the exact equality use case (i). If $\beta\ge N$,
+again take $J=N$. If $\beta<N$, then $r_0>N>\beta$, so $K>3/2$.
+This time $J=\lceil N/2\rceil$ suffices and the finite theorem's hypothesis
+ensures $J(N-1)\le\beta^2$. In each case~\eqref{eq:frame} gives $DR\le KV$
+for every nontrivial team; the other teams satisfy this immediately.
+This proves the upper bounds, and Section~\ref{sec:lower} proves sharpness
+in the stated finite regime. \hfill\rule{5pt}{5pt}
+
+\section{The limiting profile}\label{sec:limit}
+
+We first let the argument $b=b_N$ of $C_N$ satisfy $b_N/N\to\rho>0$.
+For $a=j/N$, $d=1/N$ and $q=b_N/N$ define
+\[
+ W(d,q,a)=\frac{1+d+\sqrt{(1+d)^2+4(a+q)}}2,\qquad
+ Q(d,q,a)=\frac{1+W(d,q,a)-a-d}{1+q/(a+W(d,q,a))}.
+\]
+Dividing~\eqref{eq:rad} by $N$ shows $r_j/N=a+W(d,q,a)$ and
+$P_j=Q(d,q,a)$. Consequently along any sequence of indices with $j/N\to a$
+in $[0,1]$, $P_j\to Q(0,\rho,a)$. With $w=W(0,\rho,a)$, we have
+$w>1$, $w^2-w-\rho=a$ and
+\[
+ Q(0,\rho,a)=F_\rho(w):=(1+2w-w^2+\rho)(1-\rho/w^2).
+\]
+
+\begin{lemma}[Global certificate]\label{lem:quartic}
+The function $a\mapsto Q(0,\rho,a)$ on $[0,1]$ has the unique maximizer
+$a_*=\rho/(z^2+\rho)$, where $z$ is as in Theorem~\ref{th:limit}.
+Its maximum is $F_\rho(z)$.
+\end{lemma}
+
+\begin{proof}
+The polynomial $h(z)=z^4-z^3-\rho z-\rho-\rho^2$ is negative at one
+and positive at $2+\rho$, so it has a root $z>1$. For any such root,
+\[
+ (z^2-z-\rho)(z^2+\rho)=\rho.
+\]
+In particular $a_*=z^2-z-\rho=\rho/(z^2+\rho)>0$ and $z^2>\rho$,
+so $a_*<1/2$ and $W(0,\rho,a_*)=z$.
+For every $w>0$ expansion and $h(z)=0$ give the identity
+\[
+ z^2 w^2\bigl(F_\rho(z)-F_\rho(w)\bigr)=
+ (w-z)^2\left(z^2w^2+(2z-2)wz^2+\rho+\rho^2\right).
+\]
+The parenthesis is positive. This proves strict maximality away from $z$,
+and implies uniqueness of the root above one by applying the same identity
+at any competing root.
+\end{proof}
+
+Taking $j=\lfloor Na_*\rfloor$ gives a lower limit of at least $\Phi(\rho)$
+for $C_N(b_N)$. For the upper limit, if a subsequence stayed above
+$\Phi(\rho)+\varepsilon$ for some $\varepsilon>0$, take maximizing indices
+and extract a further subsequence on which $j/N$ converges in $[0,1]$.
+Continuity and Lemma~\ref{lem:quartic} contradict that lower bound. Hence
+$C_N(b_N)\to\Phi(\rho)$. If $\beta_n/n\to\rho$, both $b=\beta_n$ and
+$b=\beta_n-(N-1)/\beta_n$ divided by $N$ have this limit; the latter is
+eventually positive. The sandwich in Theorem~\ref{th:main} proves the
+proportional assertion.
+
+For the sublinear regime the $j=0$ term and $r_0>N$ give
+\[
+ 1+\frac1{1+\beta/N}\le C_N(\beta)\le \Po_n(\beta)\le2
+ \quad\text{when }\beta^2\ge N-1.
+\]
+For the superlinear regime fix $0<t\le1/2$. Eventually $N/\beta\le t^2$,
+so case (i) permits both $j=N$ and $j=0$. When $Nu\le t$, the former
+gives $F_N(u)\le1/(1-t)\le1+2t$. Otherwise $\beta u>1/t$ and the latter
+gives $F_0(u)<1+t$. The price is at least one, so sending $t$ to zero
+completes the proof of Theorem~\ref{th:limit}. \hfill\rule{5pt}{5pt}
+
+\section{Checks and scope}
+
+Here are a few values at the exact endpoint $\beta=n$. Each decimal is
+rounded down, not used in the proof. The index row identifies a crossing
+used in the computation; the values are certified to the last digit shown.
+\begin{center}
+\begin{tabular}{r|rrrrrr}
+$n$ & 2 & 4 & 10 & 20 & 100 & 1000\\\hline
+$j$ & 0 & 0 & 2 & 4 & 24 & 251\\
+$C_{n-1}(n)$ & 1.577350 & 1.600000 & 1.626158 & 1.634373 & 1.641149 & 1.642660
+\end{tabular}
+\end{center}
+For example, for $n=1000$ the two limiting mixed teams in the lower bound
+use the expert with $251$ or $252$ ordinary workers. The fraction of ordinary
+workers at the limiting optimum for $\rho=1$ is $0.251458540395\ldots$.
+
+\paragraph{Exact arithmetic.}
+The accompanying scripts use integers and rational numbers, including for
+the enclosures of radicals. From~\eqref{eq:quad},
+$P_j=1+(r_j-j(j+1)/N)/(r_j+b)$, an increasing function of $r_j$.
+This lets \texttt{frontier.py} certify the displayed finite values using
+integer square roots. It also computes both optimal profits on $208$ strictly
+positive rational-cost projects over all teams modulo permutation of the
+identical workers. Each tested ratio is within $10^{-24}$ of the finite
+formula. For the limits, bisection isolates the unique quartic root above one;
+the two positive factors in $F_\rho$ are bounded separately by endpoint
+evaluations on the resulting interval.
+
+The separate script \texttt{markets.py} covers all monotone submodular tables
+on two agents on the reward grid $\{0,1/3,2/3,1\}$ and on three agents on
+$\{0,1/2,1\}$. For each table it uses all cost vectors from
+$\{1/50,1/8,1/2,2/3\}$, enumerates all teams, and tests every effort profile
+under each canonical fair offer. It also tests larger weighted coverage
+functions by team enumeration. These are regression tests, not a substitute
+for the extremal argument.
+
+\paragraph{Formal verification.}
+The Lean~4.33.1 development defines the project, actual outcomes, total
+payments and supremum of ratios. It checks the finite formula
+(\texttt{Contracts.price\_exact}), including the universal upper argument and
+the limiting positive-cost construction. It also checks
+\texttt{price\_sandwich}, the quartic identity and uniqueness,
+\texttt{proportional\_limit}, \texttt{endpoint}, \texttt{sublinear} and
+\texttt{superlinear}, with the latter two stated as sequence convergence
+conditions on $\beta/N$ or $N/\beta$. The substitution $\beta=n^\delta$,
+the prose comparison to the literature and decimal tables are external to
+the formal proofs. The argument does not assert a finite formula below the
+specified threshold, or an extension to arbitrary subadditive rewards.
+
+\paragraph{Disclosure.}
+AI assistance was used in exploration, formalization, testing and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{dls}
+Ke Ding, Bo Li and Ankang Sun.
+\emph{Multi-Agent Non-Discriminatory Contracts}.
+Proceedings of the 35th International Joint Conference on Artificial Intelligence,
+2026, pp.~3385--3392.
+\href{https://doi.org/10.24963/ijcai.2026/376}{doi:10.24963/ijcai.2026/376}.
+
+\bibitem{dlsfull}
+Ke Ding, Bo Li and Ankang Sun.
+\emph{Multi-Agent Non-Discriminatory Contracts}.
+Full version, 2026.
+\href{https://arxiv.org/abs/2601.16835v1}{arXiv:2601.16835v1}.
+
+\bibitem{equal}
+Michal Feldman, Yoav Gal-Tzur, Tomasz Ponitka and Maya Schlesinger.
+\emph{Equal-Pay Contracts}.
+2026. \href{https://arxiv.org/abs/2601.15478v2}{arXiv:2601.15478v2}.
+\end{thebibliography}
+\end{document}
+
