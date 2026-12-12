@@ -1,5 +1,7 @@
 # The exact price of non-discrimination near a linear payment ratio
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136820.svg)](https://doi.org/10.5281/zenodo.25136820)
+
 **Yuanhongde Wang** · [Preprint](paper/main.pdf) · [LaTeX](paper/main.tex) · [Proof audit](AUDIT.md) · [Verification record](RESULT.json)
 
 In the binary-effort contract model of [Ding, Li and Sun](https://doi.org/10.24963/ijcai.2026/376), a project succeeds with probability determined by the workers. How much profit can the principal lose by limiting the ratio of the largest to smallest worker bonus to $\beta$?
